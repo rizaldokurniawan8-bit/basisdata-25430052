@@ -50,7 +50,7 @@ Menggunakan AI (Gemini) untuk membantu menyusun struktur tahapan normalisasi UNF
 
 ## 10. Bukti Git
 * **Tautan Repositori:** https://github.com/rizaldokurniawan8-bit/basisdata-25430052.git
-* **Hash Commit (p04):** (isi_hash_7_digit_di_sini)
+* **Hash Commit (p04):** (88f619d)
 
 ## Checklist
 - [x] Identitas lengkap
