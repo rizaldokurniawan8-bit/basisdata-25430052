@@ -18,12 +18,12 @@ Basis data membutuhkan Sistem Manajemen Basis Data (DBMS) seperti MariaDB untuk 
 
 **Bukti Halaman phpMyAdmin (Mode Cookie):**
 ![Bukti phpMyAdmin](img/p01_phpmyadmin_052.png)
-*Keterangan: Halaman login phpMyAdmin meminta username dan password karena auth_type diubah menjadi cookie.*
+*Keterangan: Halaman Login phpMyAdmin meminta username dan password karena auth_type diubah menjadi cookie.*
 
 ## 4. Jawaban Titik Analisis
 **Titik Analisis 1:** Walaupun tombol di XAMPP berlabel "MySQL", server yang sebenarnya berjalan adalah MariaDB. Konsekuensinya, jika mencari solusi error di internet, kita harus merujuk pada dokumentasi MariaDB, terutama untuk fitur baru, karena ada perbedaan penanganan fitur tertentu dibandingkan MySQL murni.
 **Titik Analisis 2:** Pesan galat 1045 menyebutkan `(using password: NO)`, yang artinya klien mencoba masuk tanpa mengirimkan password sama sekali (karena lupa menambahkan opsi `-p`).
-**Titik Analisis 3:** `information_schema` tetap terlihat karena itu adalah database sistem bawaan yang berisi informasi tabel (metadata) yang boleh dilihat semua user. Galat 1044 muncul saat mencoba masuk ke `mysql` karena akun kerja (mhs_052 maupun dev_052) hanya memiliki hak akses pada database masing-masing dan ditolak saat mengakses database lain
+**Titik Analisis 3:** `information_schema` tetap terlihat karena itu adalah database sistem bawaan yang berisi informasi tabel (metadata) yang boleh dilihat semua user. Galat 1044 muncul saat mencoba masuk ke `mysql` atau database lain karena akun kerja (`mhs_052` dan `dev_052`) tidak memiliki hak akses (privileges) ke sana. Beda dengan galat 1045 yang merupakan masalah otentikasi (salah password).
 **Titik Analisis 4:** Mode `cookie` lebih aman karena pengguna diwajibkan mengetik password setiap kali login. Pada mode `config`, password disimpan dalam bentuk teks biasa di dalam file `config.inc.php`, yang sangat rentan jika file tersebut bocor atau diakses orang lain di komputer yang sama.
 
 ## 5. Hasil Latihan dan Modifikasi
@@ -37,13 +37,12 @@ Telah dibuat repositori GitHub untuk proyek "Toko Pakaian RK Clothing" yang beri
 **Bukti Database Proyek dan Isolasi Akun (Galat 1044):**
 ![Bukti Database Proyek dan Galat 1044](img/p01_galat_1044_052.png)
 *Keterangan: Akun dev_052 hanya dapat mengakses toko_052 dan ditolak (ERROR 1044) saat mencoba mengakses kopma_052.*
-Selain itu, dilakukan penyesuaian pemisahan akun mhs_052 (kopma_052) dan dev_052 (toko_052) agar sesuai dengan aturan hak akses minimum pada modul.
 
 ## 7. Pembahasan dan Kendala
-Kendala utama yang dihadapi adalah sempat tertukar antara menjalankan perintah bash (Windows) dengan kueri MariaDB, sehingga muncul perintah yang "menggantung" (tanda `->`). Solusinya adalah dengan mengetik `\c` untuk membatalkan kueri dan `exit` untuk kembali ke Command Prompt Windows. Selain itu, terdapat pesan galat 1045 karena salah memasukkan password, yang diselesaikan dengan masuk kembali menggunakan opsi `-p` dan mengetik password dengan benar.
+Kendala utama yang dihadapi adalah sempat tertukar antara menjalankan perintah bash (Windows) dengan kueri MariaDB, sehingga muncul perintah yang "menggantung" (tanda `->`). Solusinya adalah dengan mengetik `\c` untuk membatalkan kueri dan `exit` untuk kembali ke Command Prompt Windows. Selain itu, terdapat pesan galat 1045 karena salah memasukkan password, yang diselesaikan dengan masuk kembali menggunakan opsi `-p` dan mengetik password dengan benar. Dilakukan juga penyesuaian pemisahan akun `mhs_052` (`kopma_052`) dan `dev_052` (`toko_052`) agar sesuai dengan aturan hak akses minimum pada modul.
 
 ## 8. Kesimpulan
-Lingkungan kerja basis data telah berhasil disiapkan dengan aman. Server MariaDB berjalan normal, akun root telah diamankan, dan akun kerja proyek (dev_052) telah dibatasi hak aksesnya. Seluruh riwayat pekerjaan telah terhubung dan tersimpan di GitHub.
+Lingkungan kerja basis data telah berhasil disiapkan dengan aman. Server MariaDB berjalan normal, akun root telah diamankan, dan akun kerja proyek (mhs_052 dan dev_052) telah dibatasi hak aksesnya. Seluruh riwayat pekerjaan telah terhubung dan tersimpan di GitHub.
 
 ## 9. Pernyataan Penggunaan AI
 Saya menggunakan asisten AI Gemini untuk membantu memahami penyebab error di terminal (seperti membedakan environment Windows dan MariaDB monitor), memperbaiki salah ketik kueri, dan memandu langkah-langkah penggunaan Git di Visual Studio Code.
