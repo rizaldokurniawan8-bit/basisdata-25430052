@@ -96,7 +96,7 @@ Dalam penyusunan tugas Pertemuan 5 ini, AI (Gemini) digunakan sebagai asisten ko
 
 ## 10. Bukti Git
 - **Tautan Repositori:** `https://github.com/[username-github-anda]/basisdata-052`
-- **Hash Commit:** `[Isi hash commit setelah git commit]`
+- **Hash Commit:** `07aa68d`
 
 ## Checklist
 *(Sesuaikan centang dengan butir checklist pada halaman akhir Pertemuan 5 di Buku Praktikum Basis Data)*
