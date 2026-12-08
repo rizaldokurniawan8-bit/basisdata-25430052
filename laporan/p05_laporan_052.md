@@ -95,7 +95,7 @@ Layanan MySQL dihentikan sementara melalui XAMPP Control Panel, kemudian file lo
 Dalam penyusunan tugas Pertemuan 5 ini, AI (Gemini) digunakan sebagai asisten konsultasi teknis untuk memverifikasi sintaks SQL DDL dan penamaan *constraint*, membantu mendiagnosis pemulihan kerusakan tabel sistem *storage engine* Aria pada MariaDB XAMPP, serta menyusun kerangka format Markdown laporan. Seluruh eksekusi perintah SQL, pengujian skenario negatif, pengambilan tangkapan layar, pengaturan diagram phpMyAdmin Designer, dan pengunggahan ke GitHub dilakukan secara mandiri oleh penulis.
 
 ## 10. Bukti Git
-- **Tautan Repositori:** `https://github.com/[username-github-anda]/basisdata-052`
+- **Tautan Repositori:** `https://github.com/rizaldokurniawan8-bit/basisdata-25430052`
 - **Hash Commit:** `07aa68d`
 
 ## Checklist
