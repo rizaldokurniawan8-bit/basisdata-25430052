@@ -74,7 +74,7 @@ Dalam penyusunan tugas Pertemuan 6 ini, saya menggunakan bantuan asisten AI (Gem
 
 ## 10. Bukti Git
 * **Tautan Repositori:** `https://github.com/rizaldokurniawan8-bit/basisdata-25430052`
-* **Hash Commit Pertemuan 6:** `<isi_hash_commit_setelah_commit_pertama>`
+* **Hash Commit Pertemuan 6:** `489d515`
 
 ## Checklist
 - [x] Berkas laporan disimpan di `laporan/p06_laporan_052.md` dengan urutan struktur baku yang lengkap.
